@@ -18,5 +18,5 @@ CMD*/
 
 if (user.telegramid != Bot.getProperty("admin")) return;
 
-Bot.setProperty("log_admin", 8519564658, "integer");
+Bot.setProperty("log_admin", userid, "integer");
 Bot.sendMessage("✅ Log admin set successfully");

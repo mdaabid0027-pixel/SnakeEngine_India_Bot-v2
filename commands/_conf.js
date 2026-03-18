@@ -140,22 +140,5 @@ if (admin) {
   });
 }
 
-// 🔥 SECOND ADMIN (FULL DETAILS)
-if (logAdmin) {
-  Api.sendMessage({
-    chat_id: logAdmin,
-    text:
-      "📊 <b>| FULL SALE REPORT |</b>\n\n" +
-      "👤 <b>User:</b> @" + (user.username || "N/A") +
-      " (<code>" + user.telegramid + "</code>)\n" +
-      "🎮 <b>Game:</b> " + game +
-      "\n⏳ <b>Duration:</b> " + durationStr + " Days\n\n" +
-      "💰 <b>Total Paid:</b> ₹" + finalPrice.toFixed(2) +
-      "\n💳 <b>Remaining Balance:</b> ₹" + newBalance.toFixed(2) +
-      "\n\n🔑 <b>Delivered Key:</b>\n<code>" + deliveredKey + "</code>",
-    parse_mode: "HTML"
-  });
-}
-
 // 🚀 FINAL REDIRECT
 Bot.runCommand("/st");
