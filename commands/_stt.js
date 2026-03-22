@@ -80,7 +80,7 @@ let keyboard = {
     ],
     [
       { text: "Balance dekhein" },
-      { text: "Paise jodein" },
+      { text: "Paise Jodein" },
       { text: "Stock dekhein" }
     ]
   ],

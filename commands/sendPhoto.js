@@ -16,10 +16,17 @@
   group: 
 CMD*/
 
-let admin = Bot.getProperty("admin");
+/*CMD
+command: sendPhoto
+need_reply: true
+*/
 
-// Only process photo
+let admin = Bot.getProperty("admin");
+let amount = User.getProperty("add_amount");
+
 if (!request.photo) {
+  Bot.sendMessage("📸 Please send payment screenshot.");
+  Bot.runCommand("sendPhoto");
   return;
 }
 
@@ -28,7 +35,7 @@ let file_id = request.photo[request.photo.length - 1].file_id;
 // user name
 let name = user.first_name + (user.last_name ? " " + user.last_name : "");
 
-// Buttons
+// buttons
 let buttons = [
   [
     { text: "✅ Approve", callback_data: "/approve " + user.telegramid },
@@ -36,22 +43,26 @@ let buttons = [
   ]
 ];
 
-// Send to admin
+// send to admin
 Api.sendPhoto({
   chat_id: admin,
   photo: file_id,
-  caption:
-    "📢 <b>New payment request</b>\n\n" +
-    "👤 Name: " + name + "\n" +
-    "📛 Username: @" + (user.username || "NoUsername") + "\n" +
-    "🆔 User ID: <code>" + user.telegramid + "</code>\n\n" +
-    "Shortcut:\n" +
-    "<code>/addbalance " + user.telegramid + " 0</code>",
   parse_mode: "HTML",
+  caption:
+    "📢 <b>New Payment Request</b>\n\n" +
+    "👤 Name: " + name +
+    "\n📛 Username: @" + (user.username || "NoUsername") +
+    "\n🆔 User ID: <code>" + user.telegramid + "</code>" +
+    "\n💰 Amount: ₹" + amount +
+    "\n\nShortcut:\n" +
+    "<code>/addbalance " + user.telegramid + " " + amount + "</code>",
   reply_markup: { inline_keyboard: buttons }
 });
 
-// User message
+// user message
 Bot.sendMessage(
-  "Thank you! Your payment proof has been received by the administrator. The money will be added to your balance after verification."
+"✅ Thank you!\n\nYour payment screenshot has been sent to admin.\nBalance will be added after verification."
 );
+
+// redirect
+Bot.runCommand("sendPhoto");

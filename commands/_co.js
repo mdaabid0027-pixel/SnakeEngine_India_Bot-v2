@@ -196,27 +196,6 @@ if (admin) {
   });
 }
 
-// 🔥 SECOND ADMIN (FULL DETAILS)
-if (logAdmin) {
-  Api.sendMessage({
-    chat_id: logAdmin,
-    text:
-      "<b>📊 | FULL SALE REPORT |</b>\n\n" +
-      "👤 Name: " + user.first_name + " " + (user.last_name || "") +
-      "\n📛 Username: @" + (user.username || "NoUsername") +
-      "\n🆔 ID: <code>" + uid + "</code>\n" +
-      "🎮 Game: " + game +
-      "\n⏳ Duration: " + durationStr + " Days" +
-      "\n🔢 Qty: " + qty +
-      "\n\n💰 Total Paid: ₹" + totalPrice.toFixed(2) +
-      "\n💳 Remaining Balance: ₹" + newBalance.toFixed(2) +
-      "\n\n🔑 Delivered Keys:\n<code>" +
-      deliveredKeys.join("\n") +
-      "</code>",
-    parse_mode: "HTML"
-  });
-}
-
 // 🔥 Reset bulk qty
 Bot.setProperty(uid + "_bulk_qty", null, "integer");
 

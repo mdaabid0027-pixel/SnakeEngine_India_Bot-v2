@@ -30,10 +30,18 @@ if (!list.includes(user.telegramid)) {
 }
 
 // ✅ Save username
-Bot.setProperty(user.telegramid + "_username", user.username, "string");
+Bot.setProperty(
+  user.telegramid + "_username",
+  user.username || "NoUsername",
+  "string"
+);
 
-// ✅ Save name
-Bot.setProperty(user.telegramid + "_name", user.first_name, "string");
+// ✅ Save FULL NAME (first + last name)
+Bot.setProperty(
+  user.telegramid + "_name",
+  user.first_name + (user.last_name ? " " + user.last_name : ""),
+  "string"
+);
 
 // 👑 Check reseller
 let uid = user.telegramid.toString();
@@ -52,7 +60,7 @@ if (isReseller) {
   msg = "Choose Your Language:";
 }
 
-// 👇 Original buttons
+// 👇 Language buttons
 Api.sendMessage({
   text: msg,
   reply_markup: {

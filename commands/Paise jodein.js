@@ -31,4 +31,4 @@ Api.sendMessage({
 });
 
 // Run your real command
-Bot.runCommand("AddBalance");
+Bot.runCommand("AddBalanceh");

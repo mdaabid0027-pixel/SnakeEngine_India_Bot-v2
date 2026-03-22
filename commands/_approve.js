@@ -21,27 +21,37 @@ command: /approve
 */
 
 let admin = Bot.getProperty("admin");
-if (user.telegramid != admin) return;
 
-let userid = params;
-
-// duplicate protection
-let key = "approved_" + request.message.message_id;
-if (Bot.getProperty(key)) {
-  return Bot.sendMessage("⚠️ Payment already approved.");
+if (user.telegramid != admin) {
+  return;
 }
-Bot.setProperty(key, true, "boolean");
 
-// --- extract name & username from caption ---
-let cap = request.message.caption || "";
+let parts = params.split(" ");
 
-let nameMatch = cap.match(/Name:\s*(.*)/i);
-let usernameMatch = cap.match(/Username:\s*@([^\n]+)/i);
+let userid = parts[0];
+let amount = parseFloat(parts[1]) || 0;
 
-let name = nameMatch ? nameMatch[1].trim() : "Unknown";
-let username = usernameMatch ? usernameMatch[1].trim() : "NoUsername";
+// user details
+let name = Bot.getProperty(userid + "_name") || "Unknown";
+let username = Bot.getProperty(userid + "_username") || "NoUsername";
 
-// edit message (remove buttons)
+// update balance
+let balKey = userid + "_balance";
+
+let balance = Bot.getProperty(balKey) || 0;
+let newBalance = balance + amount;
+
+Bot.setProperty(balKey, newBalance, "float");
+
+// date
+let now = new Date();
+let dateStr = now.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+
+// profile link
+let userLink = '<a href="tg://user?id=' + userid + '">Open Profile</a>';
+
+
+// ✅ ADMIN MESSAGE EDIT
 Api.editMessageCaption({
   chat_id: chat.chatid,
   message_id: request.message.message_id,
@@ -50,8 +60,40 @@ Api.editMessageCaption({
     "✅ <b>Payment Approved</b>\n\n" +
     "👤 Name: " + name +
     "\n📛 Username: @" + username +
-    "\n🆔 User ID: <code>" + userid + "</code>\n\n" +
-    "Use shortcut to add balance:\n" +
-    "<code>/addbalance " + userid + " 0</code>",
-  reply_markup: { inline_keyboard: [] }
+    "\n🆔 User ID: <code>" + userid + "</code>" +
+    "\n🔗 Profile: " + userLink +
+    "\n💰 Amount Added: ₹" + amount +
+    "\n📅 Date: " + dateStr
 });
+
+
+// ✅ USER MESSAGE
+Api.sendMessage({
+  chat_id: userid,
+  parse_mode: "HTML",
+  text:
+    "✅ <b>Payment Approved Successfully</b>\n\n" +
+    "💰 Amount Added: ₹" + amount +
+    "\n📊 Current Balance: ₹" + newBalance +
+    "\n📅 Date: " + dateStr
+});
+
+
+// ✅ CHANNEL UPDATE MESSAGE
+let logChannel = Bot.getProperty("log_channel");
+
+if (logChannel) {
+Api.sendMessage({
+  chat_id: logChannel,
+  parse_mode: "HTML",
+  text:
+    "💰 <b>PAYMENT APPROVED</b>\n\n" +
+    "👤 Name: " + name +
+    "\n📛 Username: @" + username +
+    "\n🆔 User ID: <code>" + userid + "</code>" +
+    "\n🔗 Profile: " + userLink +
+    "\n💵 Amount Added: ₹" + amount +
+    "\n📊 New Balance: ₹" + newBalance +
+    "\n📅 Date: " + dateStr
+});
+}

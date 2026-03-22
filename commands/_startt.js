@@ -74,7 +74,7 @@ let keyboard = {
     ],
     [
       { text: "Check Balance" },
-      { text: "Add Balance" },
+      { text: "Add Fund" },
       { text: "Check Stock" }
     ]
   ],
