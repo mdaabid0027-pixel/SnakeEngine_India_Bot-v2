@@ -17,49 +17,107 @@
 CMD*/
 
 /*CMD
-  command: /start
-CMD*/
+command: /start
+*/
 
-// ✅ Save user automatically
-let list = Bot.getProperty("user_list");
-if (!list) list = [];
+// ================= USER LIST (SAFE) =================
 
-if (!list.includes(user.telegramid)) {
-  list.push(user.telegramid);
+let list = Bot.getProperty("user_list") || [];
+
+// normalize (important)
+list = list.map(String);
+
+let uid = user.telegramid.toString();
+
+if (!list.includes(uid)) {
+  list.push(uid);
   Bot.setProperty("user_list", list, "json");
 }
 
-// ✅ Save username
-Bot.setProperty(user.telegramid + "_username", user.username, "string");
 
-// ✅ Save name
-Bot.setProperty(user.telegramid + "_name", user.first_name, "string");
+// ================= ADMIN NOTIFY (ONLY NEW USER) =================
 
-// 👑 Check reseller
-let uid = user.telegramid.toString();
-let teamList = Bot.getProperty("team_list") || [];
-let isReseller = teamList.map(String).includes(uid);
+let admin = Bot.getProperty("admin");
 
-let msg = "";
+if (admin && list.length > 0 && !list.slice(0, -1).includes(uid)) {
 
-// 👑 Reseller message
-if (isReseller) {
-  msg =
-    "👋 Welcome to the Seller Dashboard Bot!\n\n" +
-    "State has been reset. Use the menu below to purchase keys, add funds, or check your balance.\n\n" +
-    "Choose Your Language:";
-} else {
-  msg = "Choose Your Language:";
+Api.sendMessage({
+chat_id: admin,
+parse_mode: "HTML",
+text:
+"🆕 <b>New User Joined Bot</b>\n\n" +
+"👤 Name: " + (user.first_name || "NoName") +
+"\n🔗 Username: @" + (user.username || "NoUsername") +
+"\n🆔 ID: <code>" + uid + "</code>"
+});
+
 }
 
-// 👇 Original buttons
+
+// ================= SAVE USER DATA =================
+
+Bot.setProperty(uid + "_username", user.username || "NoUsername", "string");
+
+Bot.setProperty(
+uid + "_name",
+user.first_name + (user.last_name ? " " + user.last_name : ""),
+"string"
+);
+
+
+// ================= LOAD OFFER =================
+
+let offer = Bot.getProperty("global_offer");
+
+let offerText = "";
+
+if (offer) {
+offerText =
+"📢 <b>SPECIAL OFFER</b>\n\n" +
+offer +
+"\n\n━━━━━━━━━━━━━━━━━━\n\n";
+}
+
+
+// ================= MESSAGE =================
+
+let msg = "👋 <b>Welcome!</b>\n\nPlease choose an option below:";
+
+
+// ================= KEYBOARD =================
+
+let keyboard = {
+keyboard: [
+
+[
+{ text: "Purchase 3-Day key" },
+{ text: "Purchase 10-Day key" }
+],
+
+[
+{ text: "Purchase 30-Day key" },
+{ text: "Purchase 90-Day key" }
+],
+
+[
+{ text: "Check Balance" },
+{ text: "Add Balance" },
+{ text: "Check Stock" }
+],
+
+[
+{ text: "🥳 Refer To Earn 🤑" }
+]
+
+],
+resize_keyboard: true
+};
+
+
+// ================= SEND =================
+
 Api.sendMessage({
-  text: msg,
-  reply_markup: {
-    keyboard: [
-      [{ text: "English" }],
-      [{ text: "Hindi" }]
-    ],
-    resize_keyboard: true
-  }
+text: offerText + msg,
+parse_mode: "HTML",
+reply_markup: keyboard
 });

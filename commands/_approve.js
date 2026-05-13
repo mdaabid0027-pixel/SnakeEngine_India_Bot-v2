@@ -21,37 +21,33 @@ command: /approve
 */
 
 let admin = Bot.getProperty("admin");
-if (user.telegramid != admin) return;
 
+if (user.telegramid != admin) {
+  return;
+}
+
+// get user id
 let userid = params;
 
-// duplicate protection
-let key = "approved_" + request.message.message_id;
-if (Bot.getProperty(key)) {
-  return Bot.sendMessage("⚠️ Payment already approved.");
-}
-Bot.setProperty(key, true, "boolean");
+// user details
+let name = Bot.getProperty(userid + "_name") || "Unknown";
+let username = Bot.getProperty(userid + "_username") || "NoUsername";
 
-// --- extract name & username from caption ---
-let cap = request.message.caption || "";
+// date & time
+let now = new Date();
+let dateStr = now.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
 
-let nameMatch = cap.match(/Name:\s*(.*)/i);
-let usernameMatch = cap.match(/Username:\s*@([^\n]+)/i);
-
-let name = nameMatch ? nameMatch[1].trim() : "Unknown";
-let username = usernameMatch ? usernameMatch[1].trim() : "NoUsername";
-
-// edit message (remove buttons)
+// edit admin message only
 Api.editMessageCaption({
   chat_id: chat.chatid,
   message_id: request.message.message_id,
   parse_mode: "HTML",
   caption:
     "✅ <b>Payment Approved</b>\n\n" +
-    "👤 Name: " + name +
-    "\n📛 Username: @" + username +
-    "\n🆔 User ID: <code>" + userid + "</code>\n\n" +
-    "Use shortcut to add balance:\n" +
-    "<code>/addbalance " + userid + " 0</code>",
-  reply_markup: { inline_keyboard: [] }
+    "👤 Name: " + name + "\n" +
+    "📛 Username: @" + username + "\n" +
+    "🆔 User ID: <code>" + userid + "</code>\n" +
+    "🕒 Time: " + dateStr + "\n\n" +
+    "⚡ Shortcut:\n" +
+    "<code>/addbalance " + userid + " 0</code>"
 });
