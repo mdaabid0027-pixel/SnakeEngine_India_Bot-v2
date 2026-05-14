@@ -16,4 +16,6 @@
   group: 
 CMD*/
 
+Api.sendMessage({
+  text: "Returning to menu..."})
 Bot.runCommand("/startt");

@@ -1,5 +1,5 @@
 /*CMD
-  command: Add Balance
+  command: Add Balance old
   help: 
   need_reply: false
   auto_retry_time: 

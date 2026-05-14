@@ -1,13 +1,10 @@
 /*CMD
   command: /teambroadcast
   help: 
-  need_reply: false
+  need_reply: true
   auto_retry_time: 
   folder: 
-
-  <<ANSWER
-
-  ANSWER
+  answer: send msg for broadcast
 
   <<KEYBOARD
 
@@ -18,7 +15,7 @@ CMD*/
 
 let admin = Bot.getProperty("admin");
 
-if (user.telegramid != 5006281199) {
+if (user.telegramid != admin) {
   Bot.sendMessage("Only admin allowed.");
   return;
 }

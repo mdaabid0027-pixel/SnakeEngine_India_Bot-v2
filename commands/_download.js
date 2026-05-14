@@ -20,27 +20,25 @@ CMD*/
 command: /download
 */
 
-let msg =
-"🐍 <b>SNAKE ENGINE DOWNLOAD</b>\n\n" +
-"━━━━━━━━━━━━━━━━━━\n\n" +
+let snakeLink = Bot.getProperty("snake_download_link");
 
-"👇 <b>हिन्दी (Hindi)</b> 👇\n\n" +
-"Snake Engine ऐप डाउनलोड करने के लिए,\n" +
-"कृपया नीचे दिए गए लिंक को खोलें और टेलीग्राम चैनल से जुड़ें।\n\n" +
-
-"━━━━━━━━━━━━━━━━━━\n\n" +
-
-"👇 <b>English</b> 👇\n\n" +
-"To Download The Snake Engine App,\n" +
-"Please Open The Link Below And Join The Telegram Channel.\n\n" +
-
-"━━━━━━━━━━━━━━━━━━\n\n" +
-
-"📥 <b>Download Link 👇</b>\n" +
-"https://www.mediafire.com/file/puug7b8k7f49pl5/SE_2.0.13.apk/file";
+if(!snakeLink){
+snakeLink = "https://t.me/your_channel_or_link";
+}
 
 Api.sendMessage({
-  text: msg,
+  text:
+  "📥 <b>Download Section</b>\n\n" +
+  "Click the button below to download Snake Engine:",
   parse_mode: "HTML",
-  disable_web_page_preview: true
+  reply_markup: {
+    inline_keyboard: [
+      [
+        {
+          text: "🐍 Snake Engine Download",
+          url: snakeLink
+        }
+      ]
+    ]
+  }
 });
