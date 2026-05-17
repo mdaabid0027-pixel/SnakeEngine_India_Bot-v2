@@ -16,19 +16,4 @@
   group: 
 CMD*/
 
-/*CMD
-  command: Paise jodein
-*/
-
-Api.sendMessage({
-  text: "💰 टॉपअप पेज",
-  reply_markup: {
-    keyboard: [
-      [{ text: "रद्द करें ❌" }]
-    ],
-    resize_keyboard: true
-  }
-});
-
-// Run your real command
-Bot.runCommand("AddBalance");
+Bot.runCommand("/deposit");

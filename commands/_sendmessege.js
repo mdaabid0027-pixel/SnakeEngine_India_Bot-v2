@@ -1,5 +1,5 @@
 /*CMD
-  command: /sendmessage
+  command: /sendmessege
   help: 
   need_reply: false
   auto_retry_time: 
@@ -28,7 +28,7 @@ if (user.telegramid != 5006281199) {
 var text = message.replace("/sendmessage", "").trim();
 
 if (!text) {
-  Bot.sendMessage("Usage:\n/sendmessage USER_ID message");
+  Bot.sendMessage("Usage:\n/sendmessege USER_ID message");
   return;
 }
 
